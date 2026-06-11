@@ -1,0 +1,6 @@
+C:\ali_kamari2\ali_kamari2\sample.git\sample.git\bin\Debug\sample.git.exe
+C:\ali_kamari2\ali_kamari2\sample.git\sample.git\bin\Debug\sample.git.pdb
+C:\ali_kamari2\ali_kamari2\sample.git\sample.git\obj\Debug\sample.git.csproj.AssemblyReference.cache
+C:\ali_kamari2\ali_kamari2\sample.git\sample.git\obj\Debug\sample.git.csproj.CoreCompileInputs.cache
+C:\ali_kamari2\ali_kamari2\sample.git\sample.git\obj\Debug\sample.git.exe
+C:\ali_kamari2\ali_kamari2\sample.git\sample.git\obj\Debug\sample.git.pdb
