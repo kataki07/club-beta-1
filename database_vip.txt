@@ -1,0 +1,1 @@
+name|ali  identity|777  telephone|00000

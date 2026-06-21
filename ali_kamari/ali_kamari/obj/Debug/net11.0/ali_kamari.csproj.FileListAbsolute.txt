@@ -1,0 +1,15 @@
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\bin\Debug\net11.0\ali_kamari.exe
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\bin\Debug\net11.0\ali_kamari.deps.json
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\bin\Debug\net11.0\ali_kamari.runtimeconfig.json
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\bin\Debug\net11.0\ali_kamari.dll
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\bin\Debug\net11.0\ali_kamari.pdb
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.GeneratedMSBuildEditorConfig.editorconfig
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.AssemblyInfoInputs.cache
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.AssemblyInfo.cs
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.csproj.CoreCompileInputs.cache
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.sourcelink.json
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.dll
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\refint\ali_kamari.dll
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.pdb
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ali_kamari.genruntimeconfig.cache
+C:\ali_kamari2\ali_kamari2\ali_kamari\ali_kamari\obj\Debug\net11.0\ref\ali_kamari.dll
