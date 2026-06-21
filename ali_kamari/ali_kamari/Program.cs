@@ -6,9 +6,14 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+//oop
+//abstract +
+//Encapsulation
+//Inheritance
+//Polymorphism
 namespace ali_kamari
 {
+    
   abstract  class Person
     {
 //کلاس حقوق برای member/vipmember/coach
@@ -202,23 +207,33 @@ namespace ali_kamari
             
         }
         //تمدید اشتراک انجام میدهد
-        public static void extended(List<Person> people)
+        public static void extended(List<Person> people, string filePath)
         {
+            List<string> lines = new List<string>();
             Console.Write("enter user index: ");
             int index = int.Parse(Console.ReadLine());
 
             Console.Write("how many days to extend: ");
             int days = int.Parse(Console.ReadLine());
 
-            if (index >= 0 && index < people.Count)
-            {
-                people[index].EndDate = people[index].EndDate.AddDays(days);
+            
+            people[index].EndDate = people[index].EndDate.AddDays(days);
 
-                Console.WriteLine("subscription renewed!");
+            foreach (var p in people)
+            {
+                string line = "name|" + p.Name +
+                              " identity|" + p.Id +
+                              " telephone|" + p.PhoneNumber +
+                              " start|" + p.StartDate +
+                              " end|" + p.EndDate;
+
+                lines.Add(line);
             }
-      
+
+            File.WriteAllLines(filePath, lines);
+            Console.WriteLine("Subscription extended successfully!"); 
         }
-        //مقدار اشتراک نشان میدهد
+     
         public static void ShowSub(List<Person> people)
         {
             Console.Write("enter user index: ");
@@ -230,6 +245,8 @@ namespace ali_kamari
                 Console.WriteLine("Start Date: " + people[index].StartDate);
                 Console.WriteLine("End Date: " + people[index].EndDate);
             }
+            
+            
         }
         //مقدار کاربران فعال
         public static void ShowActiveMembers(List<Person> people)
@@ -259,6 +276,7 @@ namespace ali_kamari
         }
     }
 //کلاسی که تمام ویرایش در ان انحام میشود
+
 
 
     class Program
@@ -325,111 +343,131 @@ namespace ali_kamari
             foreach (var line in File.ReadAllLines(database_member))
             {
                 member newMember = new member();
-                newMember.Name = line.Split(' ')[0].Replace("name|", "");
+                newMember.Name = line.Split(' ')[0].Replace("name|", ""); 
                 newMember.Id = line.Split(' ')[1].Replace("identity|", "");
                 newMember.PhoneNumber = line.Split(' ')[2].Replace("telephone|", "");
                 people.Add(newMember);
             }
-///////////////////////////این کد از فایل ما که از هرخط فایل که یک کاربره یک ارایه درست میکنه  ان هارا در رم نگه میدارد1////////////////////////////            
-            Console.WriteLine("1=add a member");
-            Console.WriteLine("2=delete a member ");
-            Console.WriteLine("3=edit a member ");
-            Console.WriteLine("4=show a member ");
-            Console.WriteLine("5=add a coach");
-            Console.WriteLine("6=delete a coach ");
-            Console.WriteLine("7=edit a coach ");
-            Console.WriteLine("8=show a coach ");
-            Console.WriteLine("9=add a vip member");
-            Console.WriteLine("10=delete a vip member ");
-            Console.WriteLine("11=edit a vip member ");
-            Console.WriteLine("12=show a vip member");
-            Console.WriteLine("13=Income");
-            Console.WriteLine("14=count of vip");
-            Console.WriteLine("15=buy subscription");
-            Console.WriteLine("16=extended");
-            Console.WriteLine("17=show subscription info");
-            Console.WriteLine("18=show active members");
-            Console.WriteLine("19=show expired members");
-            int choice = int.Parse(Console.ReadLine());
-            switch (choice)
-            {
-                case 1:
-                    modifier.AddPerson(people, database_member);
-                    break;
+///////////////////////////این کد از فایل ما که از هرخط فایل که یک کاربره یک ارایه درست میکنه  ان هارا در رم نگه میدارد1////////////////////////////
+///
 
-                case 2:  modifier.deletePerson(database_member, lines);
-       
+    Console.WriteLine("1=add a member");
+    Console.WriteLine("2=delete a member ");
+    Console.WriteLine("3=edit a member ");
+    Console.WriteLine("4=show a member ");
+    Console.WriteLine("5=add a coach");
+    Console.WriteLine("6=delete a coach ");
+    Console.WriteLine("7=edit a coach ");
+    Console.WriteLine("8=show a coach ");
+    Console.WriteLine("9=add a vip member");
+    Console.WriteLine("10=delete a vip member ");
+    Console.WriteLine("11=edit a vip member ");
+    Console.WriteLine("12=show a vip member");
+    Console.WriteLine("13=Income");
+    Console.WriteLine("14=count of vip");
+    Console.WriteLine("15=buy subscription");
+    Console.WriteLine("16=extended");
+    Console.WriteLine("17=show subscription info");
+    Console.WriteLine("18=show active members");
+    Console.WriteLine("19=show expired members");
+    Console.WriteLine("20=exit a program");
+    int choice = int.Parse(Console.ReadLine());
 
-                    break;
-                case 3:
-                    modifier.editPerson(database_member, lines);
-         
 
-                    break;
-                ///فایل رو خط به خط میخونه بعد حاپش میکنه
-                case 4:Console.WriteLine(string.Join("\n", File.ReadAllLines(database_member)));
-                    
-                    break;
-                case 5:modifier.AddPerson(people, database_coach);
-                    
-                    break;
-                case 6: modifier.deletePerson(database_coach, lines2);
-                break;
-                case 7:modifier.editPerson(database_coach, lines2);
-          
-                    break;
-                    
-                ///فایل رو خط به خط میخونه بعد حاپش میکنه
-                case 8:Console.WriteLine(string.Join("\n", File.ReadAllLines(database_coach)));
-                    break;
-                case 9:modifier.AddPerson(people, database_vip);
-                    break;
-                case 10:modifier.deletePerson(database_vip, lines3);
-                    break;
-                case 11:modifier.editPerson(database_vip, lines3);
-                    break;
-                case 12:Console.WriteLine(string.Join("\n", File.ReadAllLines(database_vip)));
-                    break;
-                case 13:
-                    // بدلیل virtual و over بودذن نتواستیم استاتیک تعریف کنیم مجبور به ساخت کلاس شدیم
-                    vip_member vipMember = new vip_member();
-                         normal_member normalMember = new normal_member();
-                         coach COACH = new coach();
-                    // از طریق تعداد خط های 
-                int result=vipMember.salary(lineCount3)+normalMember.salary(lineCount)+COACH.salary(lineCount2);
-                Console.WriteLine(result);
-                       break; 
-                case 14: //تعداد خط های ممبر vip
-                    lineCount3 = File.ReadAllLines(database_vip).Length;
-                    Console.Write(lineCount3);
-                    break;
-                case 15:
-                    modifier.BuySub(people);
-                    break;
 
-                case 16:
-                    modifier.extended(people);
-                    break;
+    switch (choice)
+    {
+        case 1:
+            modifier.AddPerson(people, database_member);
+            break;
 
-                case 17:
-                    modifier.ShowSub(people);
-                    break;
+        case 2:
+            modifier.deletePerson(database_member, lines);
 
-                case 18:
-                    modifier.ShowActiveMembers(people);
-                break;
 
-                case 19:
-                    modifier.ShowExpiredMembers(people);
-                    break;
-                    
+            break;
+        case 3:
+            modifier.editPerson(database_member, lines);
+
+
+            break;
+        ///فایل رو خط به خط میخونه بعد حاپش میکنه
+        case 4:
+            Console.WriteLine(string.Join("\n", File.ReadAllLines(database_member)));
+
+            break;
+        case 5:
+            modifier.AddPerson(people, database_coach);
+
+            break;
+        case 6:
+            modifier.deletePerson(database_coach, lines2);
+            break;
+        case 7:
+            modifier.editPerson(database_coach, lines2);
+
+            break;
+
+        ///فایل رو خط به خط میخونه بعد حاپش میکنه
+        case 8:
+            Console.WriteLine(string.Join("\n", File.ReadAllLines(database_coach)));
+            break;
+        case 9:
+            modifier.AddPerson(people, database_vip);
+            break;
+        case 10:
+            modifier.deletePerson(database_vip, lines3);
+            break;
+        case 11:
+            modifier.editPerson(database_vip, lines3);
+            break;
+        case 12:
+            Console.WriteLine(string.Join("\n", File.ReadAllLines(database_vip)));
+            break;
+        case 13:
+            // بدلیل virtual و over بودذن نتواستیم استاتیک تعریف کنیم مجبور به ساخت کلاس شدیم
+            vip_member vipMember = new vip_member();
+            normal_member normalMember = new normal_member();
+            coach COACH = new coach();
+            // از طریق تعداد خط های 
+            int result = vipMember.salary(lineCount3) + normalMember.salary(lineCount) + COACH.salary(lineCount2);
+            Console.WriteLine(result);
+            break;
+        case 14: //تعداد خط های ممبر vip
+            lineCount3 = File.ReadAllLines(database_vip).Length;
+            Console.Write(lineCount3);
+            break;
+        case 15:
+            modifier.BuySub(people);
+            break;
+
+        case 16:
+            modifier.extended(people, database_member);
+            break;
+
+        case 17:
+            modifier.ShowSub(people);
+            break;
+
+        case 18:
+            modifier.ShowActiveMembers(people);
+            break;
+
+        case 19:
+            modifier.ShowExpiredMembers(people);
+            break;
+            default:
+                Console.Write("goodbye");
                 
-                    
-                    
-            }
-    
+            break;
 
-            Console.ReadKey();
+
+
+    }
+
+
+
+Console.ReadKey();
         }
     }
 }

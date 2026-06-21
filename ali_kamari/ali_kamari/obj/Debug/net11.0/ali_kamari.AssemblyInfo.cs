@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ali_kamari")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2cce62ecb6efd4a8badd8fd9bda82a25c57a7dd6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9a807f949ea85f739f2d4e9fb3fa9a9b00cade6")]
 [assembly: System.Reflection.AssemblyProductAttribute("ali_kamari")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ali_kamari")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
