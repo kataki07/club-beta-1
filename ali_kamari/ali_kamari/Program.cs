@@ -128,8 +128,9 @@ namespace ali_kamari
             Console.Write("telephone number: ");
             p.PhoneNumber = Console.ReadLine();
             File.AppendAllText(patch,
-                "name|" + p.Name + " identity|" + p.Id + " telephone|" + p.PhoneNumber +    " start|" + p.StartDate +
-                " end|" + p.EndDate +Environment.NewLine);
+                "name|" + p.Name + " identity|" + p.Id + " telephone|" + p.PhoneNumber + "Start|" + p.StartDate +
+                "End|" + p.EndDate);
+             
                 
             people.Add(p);
 
@@ -146,92 +147,108 @@ namespace ali_kamari
             File.WriteAllLines(database_member, lines);
         }
 // ویرایبش کاربر یا جابه کذاری ان
-        public static void editPerson(string database_member, List<string> lines)
+        public static void editPerson(string filePath, List<string> lines)
         {
-            lines = File.ReadAllLines(database_member).ToList();
-          
+            Console.Write("enter user id: ");
+            string id = Console.ReadLine();
 
             Console.Write("name: ");
             string name = Console.ReadLine();
 
-            Console.Write("idetitiy: ");
-            string id = Console.ReadLine();
-            
-            Console.Write("telephone number: ");
+            Console.Write("identity: ");
+            string newId = Console.ReadLine();
+
+            Console.Write("telephone: ");
             string phone = Console.ReadLine();
 
-            Console.Write("what index you like to replace");
-            int indexreplacec = int.Parse(Console.ReadLine());
+             lines = File.ReadAllLines(filePath).ToList();
 
-            lines[indexreplacec] = "name|" + name + "  identity|" + id + "  telephone|"+phone;
-            File.WriteAllLines(database_member, lines);     
+            for (int i = 0; i < lines.Count; i++)
+            {
+                if (lines[i].Contains($"identity|{id}"))
+                {
+                    lines[i] =
+                        "name|" + name +
+                        " identity|" + newId +
+                        " telephone|" + phone;
+
+                    break;
+                }
+            }
+            File.WriteAllLines(filePath, lines);
+  
         }
         // این سخت ترین بخش که که فوری که تو مین تمام مقادیری اصلی که را گرفته و ذر اخر انرا تاریخ نوشته
-        public static void BuySub(List<Person> people)
-        {
-            Console.Write("enter user index ");
-            int index = int.Parse(Console.ReadLine());
-
-            Console.Write("how many days ");
-            int days = int.Parse(Console.ReadLine());
-
-            if (index >= 0 && index < people.Count)
+       
+            public static void BuySub(List<Person> people, string filePath)
             {
-                people[index].StartDate = DateTime.Now;
-                people[index].EndDate = DateTime.Now.AddDays(days);
+                Console.Write("enter user id: ");
+                int id = int.Parse(Console.ReadLine());
 
-                Console.WriteLine("subscription bought successfully!");
-            }
+                Console.Write("how many days: ");
+                int days = int.Parse(Console.ReadLine());
 
-           
-            string filePath = @"C:\ali_kamari2\ali_kamari2\database.txt";
+                member person=new member();
 
-
-            List<string> lines = new List<string>();
-
-            foreach (var p in people)
-            {
-                string line = "name|" + p.Name +
-                              " identity|" + p.Id +
-                              " telephone|" + p.PhoneNumber +
-                              " start|" + p.StartDate +
-                              " end|" + p.EndDate;
-    
                 
-                lines.Add(line);
+                person.StartDate = DateTime.Now;
+                person.EndDate = DateTime.Now.AddDays(days);
+
+                var lines = File.ReadAllLines(filePath).ToList();
+
+                for (int i = 0; i < lines.Count; i++)
+                {
+                    if (lines[i].Contains($"identity|{id}"))
+                    {
+                        lines[i] =
+                            "name|" + person.Name +
+                            " identity|" + person.Id +
+                            " telephone|" + person.PhoneNumber +
+                            " start|" + person.StartDate +
+                            " end|" + person.EndDate;
+
+                        break;
+                    }
+                }
+
+                File.WriteAllLines(filePath, lines);
+
+                Console.WriteLine("Subscription bought successfully!");
             }
-
-
-            File.WriteAllLines(filePath, lines);
+          
              
             
-        }
+        
         //تمدید اشتراک انجام میدهد
         public static void extended(List<Person> people, string filePath)
         {
-            List<string> lines = new List<string>();
-            Console.Write("enter user index: ");
-            int index = int.Parse(Console.ReadLine());
+            Console.Write("enter user id: ");
+            string id = Console.ReadLine();
 
-            Console.Write("how many days to extend: ");
+            Console.Write("how many days: ");
             int days = int.Parse(Console.ReadLine());
+            member person=new member();
+         
 
-            
-            people[index].EndDate = people[index].EndDate.AddDays(days);
+            person.StartDate = DateTime.Now;
+            person.EndDate = DateTime.Now.AddDays(days);
 
-            foreach (var p in people)
+            var lines = File.ReadAllLines(filePath).ToList();
+
+            for (int i = 0; i < lines.Count; i++)
             {
-                string line = "name|" + p.Name +
-                              " identity|" + p.Id +
-                              " telephone|" + p.PhoneNumber +
-                              " start|" + p.StartDate +
-                              " end|" + p.EndDate;
-
-                lines.Add(line);
+                if (lines[i].Contains($"identity|{id}"))
+                {
+                    lines[i] =
+                        $"name|{person.Name} identity|{person.Id} telephone|{person.PhoneNumber} " +
+                        $"start|{person.StartDate} end|{person.EndDate}";
+                    break;
+                }
             }
 
             File.WriteAllLines(filePath, lines);
-            Console.WriteLine("Subscription extended successfully!"); 
+
+            Console.WriteLine("Extended successfully!");
         }
      
         public static void ShowSub(List<Person> people)
@@ -348,8 +365,24 @@ namespace ali_kamari
                 newMember.PhoneNumber = line.Split(' ')[2].Replace("telephone|", "");
                 people.Add(newMember);
             }
+            foreach (var line in File.ReadAllLines(database_coach))
+            {
+                member newMember = new member();
+                newMember.Name = line.Split(' ')[0].Replace("name|", ""); 
+                newMember.Id = line.Split(' ')[1].Replace("identity|", "");
+                newMember.PhoneNumber = line.Split(' ')[2].Replace("telephone|", "");
+                people.Add(newMember);
+            }
+            foreach (var line in File.ReadAllLines(database_vip))
+            {
+                member newMember = new member();
+                newMember.Name = line.Split(' ')[0].Replace("name|", ""); 
+                newMember.Id = line.Split(' ')[1].Replace("identity|", "");
+                newMember.PhoneNumber = line.Split(' ')[2].Replace("telephone|", "");
+                people.Add(newMember);
+            }
 ///////////////////////////این کد از فایل ما که از هرخط فایل که یک کاربره یک ارایه درست میکنه  ان هارا در رم نگه میدارد1////////////////////////////
-///
+
 
     Console.WriteLine("1=add a member");
     Console.WriteLine("2=delete a member ");
@@ -438,7 +471,7 @@ namespace ali_kamari
             Console.Write(lineCount3);
             break;
         case 15:
-            modifier.BuySub(people);
+            modifier.BuySub(people,database_member);
             break;
 
         case 16:
